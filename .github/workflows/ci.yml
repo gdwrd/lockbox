@@ -1,0 +1,38 @@
+# Runs the Makefile targets on every push and pull request with one pinned toolchain.
+name: ci
+on: [push, pull_request]
+
+jobs:
+  eda:
+    name: ${{ matrix.target }} ${{ matrix.sim }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: lint
+          - {target: sim, sim: verilator}
+          - {target: sim, sim: iverilog}
+          - target: synth
+    steps:
+      - uses: actions/checkout@v5
+      # OSS CAD Suite 2024-01-10: Verilator 5.021-devel, Yosys 0.36+79, Icarus Verilog 13.0-devel
+      - uses: YosysHQ/setup-oss-cad-suite@v4.1.0
+        with:
+          version: '2024-01-10'
+      - run: make ${{ matrix.target }} SIM=${{ matrix.sim || 'verilator' }}
+      - uses: actions/upload-artifact@v5
+        if: always() && matrix.target != 'lint'
+        with:
+          name: ${{ matrix.target }}-log-${{ matrix.sim || 'yosys' }}
+          path: build/${{ matrix.target }}.log
+
+  docs-check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml==6.0.3
+      - run: make docs-check
