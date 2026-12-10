@@ -22,6 +22,7 @@ asynchronous active-low reset.
 ```
 lockbox/
 ├── README.md
+├── LICENSE
 ├── Makefile                 # lint, sim, synth, docs-check, all, clean
 ├── rtl/                     # lbx_pkg, lbx_top, lbx_regs, lbx_auth_fsm, lbx_cipher, lbx_debug
 │   └── lockbox.f            # file list in compile order
@@ -63,4 +64,4 @@ make clean                # remove build output
 
 ## Licence
 
-Licence: to be decided.
+Lockbox is released under the MIT licence. See [LICENSE](LICENSE).
