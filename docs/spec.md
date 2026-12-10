@@ -60,9 +60,9 @@ Password:
 - A `PASSWORD` write is accepted only in `LOCKED`. The FSM stores one match bit, never the
   password. `CHECK` lasts exactly one cycle: the FSM leaves it on the edge after the one that
   accepts the write, whatever the value.
-- A match moves to `UNLOCKED` and clears `FAIL_COUNT`. A mismatch increments `FAIL_COUNT` and moves
-  to `LOCKED`, or to `LOCKOUT` on the third consecutive failure. `FAIL_COUNT` clears only on reset or
-  success, so in `LOCKOUT` it reads 3.
+- A match moves to `UNLOCKED` and clears `FAIL_COUNT`. A mismatch increments `FAIL_COUNT` and
+  moves to `LOCKED`, or to `LOCKOUT` on the third consecutive failure. `FAIL_COUNT` clears only on
+  reset or success, so in `LOCKOUT` it reads 3.
 
 ## Cipher operation
 
