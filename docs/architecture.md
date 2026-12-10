@@ -46,31 +46,9 @@ flowchart LR
   dbg <-->|"dbg_req_i, dbg_addr_i, dbg_rdata_o, dbg_ack_o"| dm
 ```
 
-## Internal signals
-
-| Signal | From | To | Width |
-| --- | --- | --- | --- |
-| `pw_valid` | `lbx_regs` | `lbx_auth_fsm` | 1 |
-| `pw_data` | `lbx_regs` | `lbx_auth_fsm` | 32 |
-| `relock` | `lbx_regs` | `lbx_auth_fsm` | 1 |
-| `auth_state` | `lbx_auth_fsm` | `lbx_regs` | 3 |
-| `fail_count` | `lbx_auth_fsm` | `lbx_regs` | 2 |
-| `lockout_pulse` | `lbx_auth_fsm` | `lbx_cipher` | 1 |
-| `key_we` | `lbx_regs` | `lbx_cipher` | 4 |
-| `key_wdata` | `lbx_regs` | `lbx_cipher` | 32 |
-| `data_in` | `lbx_regs` | `lbx_cipher` | 32 |
-| `start` | `lbx_regs` | `lbx_cipher` | 1 |
-| `clear` | `lbx_regs` | `lbx_cipher` | 1 |
-| `data_out` | `lbx_cipher` | `lbx_regs` | 32 |
-| `busy` | `lbx_cipher` | `lbx_regs` | 1 |
-| `done` | `lbx_cipher` | `lbx_regs` | 1 |
-| `key_valid` | `lbx_cipher` | `lbx_regs` | 1 |
-| `step_count` | `lbx_cipher` | `lbx_debug` | 6 |
-| `status` | `lbx_regs` | `lbx_debug` | 32 |
-
-The meaning of each signal is in [interfaces.md](interfaces.md). Two top-level inputs fan out
-inside `lbx_top`: `otp_passwd_i` goes to `lbx_auth_fsm` only, and `lc_debug_en_i` goes to
-`lbx_debug` and `lbx_cipher`.
+The diagram shows all seventeen internal signals; their widths and meaning are in
+[interfaces.md](interfaces.md). Two top-level inputs fan out inside `lbx_top`: `otp_passwd_i`
+goes to `lbx_auth_fsm` only, and `lc_debug_en_i` goes to `lbx_debug` and `lbx_cipher`.
 
 ## Module responsibility
 

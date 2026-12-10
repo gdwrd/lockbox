@@ -6,9 +6,9 @@ registers:
     read: zero
     write: each bit written as 1 meets its condition
     fields:
-      - {name: START, bits: "0", description: "Write 1 to start one cipher operation. Needs KEY_VALID set, not BUSY"}
-      - {name: KEY_LOCK, bits: "1", description: "Write 1 to set, sticky until reset. Needs privileged, state UNLOCKED"}
-      - {name: CLEAR, bits: "2", description: "Write 1 to zeroise key and cipher state. Needs privileged"}
+      - {name: START, bits: "0", description: "Write 1 to start. Needs KEY_VALID, not BUSY"}
+      - {name: KEY_LOCK, bits: "1", description: "Write 1 to set, sticky. Privileged, UNLOCKED"}
+      - {name: CLEAR, bits: "2", description: "Write 1 to zeroise. Needs privileged"}
   - name: STATUS
     offset: 0x04
     reset: 0x10
@@ -17,10 +17,10 @@ registers:
     fields:
       - {name: BUSY, bits: "0", description: "A cipher operation is running"}
       - {name: DONE, bits: "1", description: "DATA_OUT holds a valid result"}
-      - {name: KEY_VALID, bits: "2", description: "All four key words written since the last zeroise"}
+      - {name: KEY_VALID, bits: "2", description: "All key words written since zeroise"}
       - {name: KEY_LOCK, bits: "3", description: "Value of the sticky lock bit"}
       - {name: AUTH_STATE, bits: "6:4", description: "Unlock FSM state encoding"}
-      - {name: FAIL_COUNT, bits: "9:8", description: "Failed password attempts since reset or last success"}
+      - {name: FAIL_COUNT, bits: "9:8", description: "Failed attempts since reset or success"}
   - name: PASSWORD
     offset: 0x08
     reset: 0x0
