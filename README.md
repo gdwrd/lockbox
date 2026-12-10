@@ -1,5 +1,7 @@
 # Lockbox
 
+![Lockbox inside an example SoC, with a view into its four modules](docs/lockbox_overview.svg)
+
 Lockbox is a small APB peripheral that stores a 128-bit key which software can use but never read.
 Privileged firmware unlocks it with a password checked against an OTP value, loads the key into
 write-only registers and locks it with a sticky bit; any software can then run a fixed-latency

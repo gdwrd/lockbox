@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <title>Lockbox inside an example SoC, with a view into its four modules</title>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#12263d" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="bg" cx="60%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#0d2036"/>
+      <stop offset="1" stop-color="#060d18"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" x2="1">
+      <stop offset="0" stop-color="#3fe0ff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#3fe0ff" stop-opacity="0.03"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#3fe0ff"/>
+    </marker>
+    <marker id="arrow-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#ffc857"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+
+  <text x="40" y="58" font-size="34" font-weight="700" fill="#e8f6ff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Lockbox</text>
+  <text x="200" y="58" font-size="17" fill="#7fa6c4" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">an APB key store: the key goes in and never comes out</text>
+
+  <!-- Example SoC -->
+  <g fill="none" stroke="#2f5578" stroke-width="1.5">
+    <rect x="28" y="98" width="464" height="524" rx="6" stroke="#3b6890" stroke-width="10" stroke-dasharray="6 14"/>
+    <rect x="40" y="110" width="440" height="500" rx="14" fill="#081625" stroke="#3b6890" stroke-width="2"/>
+    <rect x="70" y="140" width="180" height="130" rx="6"/>
+    <rect x="270" y="140" width="180" height="60" rx="6"/>
+    <rect x="270" y="210" width="180" height="60" rx="6"/>
+    <rect x="70" y="300" width="380" height="22" rx="4" fill="#0e2740"/>
+    <rect x="70" y="350" width="110" height="56" rx="6"/>
+    <rect x="70" y="422" width="110" height="56" rx="6"/>
+    <rect x="70" y="494" width="110" height="56" rx="6"/>
+    <rect x="370" y="350" width="80" height="50" rx="6"/>
+    <rect x="370" y="410" width="80" height="50" rx="6"/>
+    <rect x="210" y="494" width="240" height="56" rx="6"/>
+    <path d="M160 270V300M360 270V300M195 322V522M180 378H195M180 450H195M180 522H195"/>
+  </g>
+  <g fill="#6f95b5" font-size="13" text-anchor="middle">
+    <text x="160" y="210">CPU</text>
+    <text x="360" y="175">RAM</text>
+    <text x="360" y="245">Flash</text>
+    <text x="260" y="316" font-size="12">APB bus</text>
+    <text x="125" y="383">UART</text>
+    <text x="125" y="455">Timer</text>
+    <text x="125" y="527">GPIO</text>
+    <text x="410" y="380">OTP</text>
+    <text x="410" y="432" font-size="11">Lifecycle</text>
+    <text x="410" y="447" font-size="11">controller</text>
+    <text x="330" y="527">Debug module</text>
+    <text x="260" y="590" font-size="12" fill="#4f7696">example SoC, for context only</text>
+  </g>
+
+  <!-- Lockbox inside the SoC -->
+  <g stroke="#3fe0ff" stroke-width="1.5" fill="none">
+    <path d="M275 322V350M275 460V494" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M370 375H340" marker-end="url(#arrow)"/>
+    <path d="M370 435H340" marker-end="url(#arrow)"/>
+  </g>
+  <rect x="210" y="350" width="130" height="110" rx="8" fill="#0b3246" stroke="#3fe0ff" stroke-width="2.5" filter="url(#glow)"/>
+  <text x="275" y="401" font-size="15" font-weight="700" fill="#e8f6ff" text-anchor="middle">Lockbox</text>
+  <text x="275" y="421" font-size="11" fill="#9fdcf0" text-anchor="middle">lbx_top</text>
+
+  <!-- View into the block -->
+  <path d="M340 350L540 110V610L340 460z" fill="url(#beam)"/>
+  <path d="M340 350L540 110M340 460L540 610" stroke="#3fe0ff" stroke-width="1" stroke-dasharray="5 6" opacity="0.6"/>
+  <rect x="540" y="110" width="700" height="500" rx="14" fill="#07182a" fill-opacity="0.92" stroke="#3fe0ff" stroke-width="2" filter="url(#glow)"/>
+  <text x="562" y="140" font-size="15" font-weight="700" fill="#3fe0ff">lbx_top</text>
+  <text x="634" y="140" font-size="12" fill="#7fa6c4">wiring only</text>
+
+  <!-- Leaf modules -->
+  <g fill="#0b2a40" stroke="#3fe0ff" stroke-width="1.5">
+    <rect x="620" y="170" width="150" height="400" rx="8"/>
+    <rect x="1000" y="150" width="190" height="110" rx="8"/>
+    <rect x="1000" y="300" width="190" height="130" rx="8" stroke="#ffc857"/>
+    <rect x="1000" y="470" width="190" height="110" rx="8"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#e8f6ff">
+    <text x="634" y="196">lbx_regs</text>
+    <text x="1014" y="176">lbx_auth_fsm</text>
+    <text x="1014" y="326">lbx_cipher</text>
+    <text x="1014" y="496">lbx_debug</text>
+  </g>
+  <g font-size="11" fill="#9fc4dc">
+    <text x="634" y="216">access checks</text>
+    <text x="634" y="231">and registers</text>
+    <text x="1014" y="196">one-cycle password check</text>
+    <text x="1014" y="211">fail counter, lockout</text>
+    <text x="1014" y="346">write-only key, zeroise</text>
+    <text x="1014" y="361">LFSR keystream</text>
+    <text x="1014" y="516">read-only status</text>
+    <text x="1014" y="531">lifecycle-gated</text>
+  </g>
+
+  <!-- Register chips -->
+  <g font-size="11" text-anchor="middle">
+    <g fill="#0e3a55" stroke="#2f7fa3">
+      <rect x="634" y="250" width="122" height="24" rx="4"/>
+      <rect x="634" y="282" width="122" height="24" rx="4"/>
+      <rect x="634" y="442" width="122" height="24" rx="4"/>
+      <rect x="634" y="474" width="122" height="24" rx="4"/>
+    </g>
+    <g fill="#3a2f12" stroke="#ffc857">
+      <rect x="634" y="346" width="122" height="24" rx="4"/>
+      <rect x="634" y="378" width="122" height="24" rx="4"/>
+    </g>
+    <g fill="#cfe9f7">
+      <text x="695" y="266">CTRL</text>
+      <text x="695" y="298">STATUS</text>
+      <text x="695" y="458">DATA_IN</text>
+      <text x="695" y="490">DATA_OUT</text>
+    </g>
+    <g fill="#ffe3a3">
+      <text x="695" y="362">PASSWORD</text>
+      <text x="695" y="394">KEY0 to KEY3</text>
+    </g>
+    <text x="695" y="334" fill="#ffc857" font-size="10">write-only</text>
+    <text x="695" y="536" fill="#9fc4dc" font-size="10">sticky KEY_LOCK</text>
+  </g>
+
+  <!-- Unlock states and key store -->
+  <g font-size="10" text-anchor="middle">
+    <g fill="#0e3a55" stroke="#2f7fa3">
+      <rect x="1014" y="224" width="50" height="22" rx="11"/>
+      <rect x="1070" y="224" width="46" height="22" rx="11"/>
+      <rect x="1122" y="224" width="58" height="22" rx="11"/>
+    </g>
+    <g fill="#cfe9f7">
+      <text x="1039" y="239">LOCKED</text>
+      <text x="1093" y="239">CHECK</text>
+      <text x="1151" y="239">UNLOCKED</text>
+    </g>
+    <g fill="#3a2f12" stroke="#ffc857">
+      <rect x="1014" y="378" width="38" height="34" rx="3"/>
+      <rect x="1052" y="378" width="38" height="34" rx="3"/>
+      <rect x="1090" y="378" width="38" height="34" rx="3"/>
+      <rect x="1128" y="378" width="38" height="34" rx="3"/>
+    </g>
+    <g fill="#ffe3a3">
+      <text x="1033" y="399">KEY0</text>
+      <text x="1071" y="399">KEY1</text>
+      <text x="1109" y="399">KEY2</text>
+      <text x="1147" y="399">KEY3</text>
+    </g>
+  </g>
+
+  <!-- Internal signals -->
+  <g stroke="#3fe0ff" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <path d="M770 190H1000"/>
+    <path d="M1000 240H770"/>
+    <path d="M1000 410H770"/>
+    <path d="M770 530H1000"/>
+    <path d="M1095 260V300"/>
+    <path d="M1095 430V470"/>
+  </g>
+  <path d="M770 345H1000" stroke="#ffc857" stroke-width="1.5" fill="none" marker-end="url(#arrow-warm)"/>
+  <g font-size="11" fill="#9fdcf0" text-anchor="middle">
+    <text x="885" y="182">pw_valid · pw_data · relock</text>
+    <text x="885" y="232">auth_state · fail_count</text>
+    <text x="885" y="402">data_out · busy · done · key_valid</text>
+    <text x="885" y="522">status</text>
+    <text x="885" y="322" fill="#ffe3a3">key_we · key_wdata</text>
+    <text x="885" y="337" fill="#ffe3a3">data_in · start · clear</text>
+  </g>
+  <g font-size="11" fill="#9fdcf0">
+    <text x="1105" y="285">lockout_pulse</text>
+    <text x="1105" y="455">step_count</text>
+  </g>
+
+  <!-- External interfaces -->
+  <g stroke="#3fe0ff" stroke-width="1.5" fill="none">
+    <path d="M540 370H620" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M1150 110V150" marker-end="url(#arrow)"/>
+    <path d="M1240 525H1190M1215 525V365H1190" marker-end="url(#arrow)"/>
+    <path d="M1205 525H1190" marker-end="url(#arrow)"/>
+    <path d="M1060 580V610" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  </g>
+  <g font-size="11" fill="#e8f6ff">
+    <text x="580" y="361" text-anchor="middle">APB</text>
+    <text x="1140" y="134" text-anchor="end">otp_passwd_i</text>
+    <text x="1230" y="445" text-anchor="middle" transform="rotate(-90 1230 445)">lc_debug_en_i</text>
+    <text x="1072" y="600">debug port</text>
+  </g>
+
+  <text x="640" y="668" font-size="13" fill="#7fa6c4" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Firmware unlocks with a password, loads the key and locks it. Software can then use the key through the cipher, but no interface reads it back.</text>
+</svg>
