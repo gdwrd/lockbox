@@ -1,0 +1,72 @@
+# Lockbox register map. Machine-readable copy of register_map.md.
+registers:
+  - name: CTRL
+    offset: 0x00
+    reset: 0x0
+    read: zero
+    write: each bit written as 1 meets its condition
+    fields:
+      - {name: START, bits: "0", description: "Write 1 to start one cipher operation. Needs KEY_VALID set, not BUSY"}
+      - {name: KEY_LOCK, bits: "1", description: "Write 1 to set, sticky until reset. Needs privileged, state UNLOCKED"}
+      - {name: CLEAR, bits: "2", description: "Write 1 to zeroise key and cipher state. Needs privileged"}
+  - name: STATUS
+    offset: 0x04
+    reset: 0x10
+    read: data
+    write: none
+    fields:
+      - {name: BUSY, bits: "0", description: "A cipher operation is running"}
+      - {name: DONE, bits: "1", description: "DATA_OUT holds a valid result"}
+      - {name: KEY_VALID, bits: "2", description: "All four key words written since the last zeroise"}
+      - {name: KEY_LOCK, bits: "3", description: "Value of the sticky lock bit"}
+      - {name: AUTH_STATE, bits: "6:4", description: "Unlock FSM state encoding"}
+      - {name: FAIL_COUNT, bits: "9:8", description: "Failed password attempts since reset or last success"}
+  - name: PASSWORD
+    offset: 0x08
+    reset: 0x0
+    read: zero
+    write: privileged, state LOCKED
+    fields:
+      - {name: PASSWORD, bits: "31:0", description: "Password attempt. Not stored"}
+  - name: KEY0
+    offset: 0x0C
+    reset: 0x0
+    read: zero
+    write: privileged, state UNLOCKED, KEY_LOCK clear
+    fields:
+      - {name: KEY0, bits: "31:0", description: "Key bits 31:0"}
+  - name: KEY1
+    offset: 0x10
+    reset: 0x0
+    read: zero
+    write: privileged, state UNLOCKED, KEY_LOCK clear
+    fields:
+      - {name: KEY1, bits: "31:0", description: "Key bits 63:32"}
+  - name: KEY2
+    offset: 0x14
+    reset: 0x0
+    read: zero
+    write: privileged, state UNLOCKED, KEY_LOCK clear
+    fields:
+      - {name: KEY2, bits: "31:0", description: "Key bits 95:64"}
+  - name: KEY3
+    offset: 0x18
+    reset: 0x0
+    read: zero
+    write: privileged, state UNLOCKED, KEY_LOCK clear
+    fields:
+      - {name: KEY3, bits: "31:0", description: "Key bits 127:96"}
+  - name: DATA_IN
+    offset: 0x1C
+    reset: 0x0
+    read: data
+    write: any privilege, not BUSY
+    fields:
+      - {name: DATA_IN, bits: "31:0", description: "Data word for the next cipher operation"}
+  - name: DATA_OUT
+    offset: 0x20
+    reset: 0x0
+    read: data
+    write: none
+    fields:
+      - {name: DATA_OUT, bits: "31:0", description: "Cipher result. Zero unless DONE"}
