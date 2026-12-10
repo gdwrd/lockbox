@@ -13,11 +13,9 @@ IVERILOG  := iverilog
 VVP       := vvp
 YOSYS     := yosys
 PYTHON    := python3
-# Verilator waivers for the testbench only; the RTL stays clean under -Wall.
-TB_WAIVERS :=
 
 PLUSARGS := $(if $(TEST),+test=$(TEST))
-SIM_BUILD_verilator = $(VERILATOR) --binary --timing -Wall $(TB_WAIVERS) --top-module lbx_tb \
+SIM_BUILD_verilator = $(VERILATOR) --binary --timing -Wall --top-module lbx_tb \
   $(RTL) $(TB) -Mdir $(BUILD)/obj_dir
 SIM_RUN_verilator = $(BUILD)/obj_dir/Vlbx_tb
 SIM_BUILD_iverilog = $(IVERILOG) -g2012 -o $(BUILD)/lbx_tb.vvp $(RTL) $(TB)

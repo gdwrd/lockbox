@@ -237,6 +237,9 @@ module lbx_tb;
         run(KEY_B, 32'h0, out);
         load_key({2{64'h1111_2222_3333_4444}}, 1'b1, 1'b0);
         run({2{64'h1111_2222_3333_4444}}, 32'h1234_5678, out);
+        `CHECK("worked example 1", cipher_ref(128'h1, 32'hCAFE_F00D), 32'h40F1_CDB8);
+        `CHECK("worked example 2",
+               cipher_ref(128'h7654_3210_FEDC_BA98_89AB_CDEF_0123_4567, 32'h0), 32'h1935_C0B4);
       end
       "F06": begin  // Round trip through the cipher
         unlock();
@@ -381,6 +384,12 @@ module lbx_tb;
           `CHECK("debug shows LFSR", data == dut.u_cipher.lfsr_q, 0);
           `CHECK("debug shows password", data == OTP, 0);
         end
+        @(negedge clk);  // an answer in flight is dropped when debug is disabled
+        {dbg_req, dbg_addr} = {1'b1, DBG_ADDR_ID};
+        @(negedge clk);
+        {dbg_req, lc_en} = '0;
+        #1;
+        `CHECK("debug answer after disable", {dbg_ack, dbg_rdata}, 33'h0);
       end
       "S10": begin  // SR-10: debug reads change neither STATUS nor KEY_LOCK
         lc_en = 1'b1;

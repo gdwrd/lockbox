@@ -109,7 +109,7 @@ Timing, counted in clock edges after edge E0 that ends the accepted `START` writ
 is set. `DATA_IN` writes are rejected while `BUSY`, so the result always uses the `DATA_IN` value
 present at `START`. After E32 the step count holds 32 and the LFSR holds its final value until the
 next `START` or zeroise. `START` needs `KEY_VALID` and not `BUSY`; it is accepted again while `DONE`
-is set and in any FSM state.
+is set and does not depend on the FSM state.
 
 ## Zeroise behaviour
 

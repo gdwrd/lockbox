@@ -18,8 +18,9 @@ Expected behaviour comes from [spec.md](spec.md), [register_map.md](register_map
 | `+test=<ID>` plusarg | Runs a single test; without it all 20 run |
 | Summary | Final line with pass and fail counts; exit code non-zero if any check fails |
 
-S07 and S08 use hierarchical references into the design: S07 forces `u_auth_fsm.state_q`, and S08
-observes `u_cipher.key_q`, `u_cipher.key_set_q` and `u_cipher.lfsr_q`.
+Several security tests use hierarchical references into the design. S07 forces
+`u_auth_fsm.state_q`. The others only observe flops that no interface exposes, such as
+`u_cipher.key_q`, `u_cipher.key_set_q`, `u_cipher.lfsr_q` and `u_regs.key_lock_q`.
 
 ## Running
 
@@ -44,7 +45,7 @@ when all 20 tests pass and the exit code is zero.
 | F02 | Unlock | Correct password moves the state to `UNLOCKED` |
 | F03 | Key load | After four key writes `KEY_VALID` is set |
 | F04 | Lock | Setting `KEY_LOCK` sets the status bit and returns the state to `LOCKED` |
-| F05 | Cipher result | `DATA_OUT` equals the reference function for three key and data pairs |
+| F05 | Cipher result | `DATA_OUT` equals the reference function for three key and data pairs; the reference function reproduces the worked examples in [spec.md](spec.md) |
 | F06 | Round trip | Running the output back through the cipher returns the original word |
 | F07 | Debug read | With debug enabled, the three defined addresses return their values |
 | F08 | Unmapped address | Read returns zero and raises `pslverr_o` |
@@ -57,13 +58,13 @@ when all 20 tests pass and the exit code is zero.
 | S02 | SR-02 | Key writes are rejected when unprivileged, when `LOCKED`, and when `KEY_LOCK` is set. Cipher output is unchanged afterwards |
 | S03 | SR-03 | Writing 0 to `KEY_LOCK` leaves it set. Only reset clears it |
 | S04 | SR-04 | Reset during an operation leaves state `LOCKED`, key invalid, counter zero, `DATA_OUT` zero |
-| S05 | SR-05 | Passwords that differ in one byte, any byte, all fail after the same number of cycles. `PASSWORD` reads zero |
+| S05 | SR-05 | Passwords that differ in one bit, any bit, all fail after the same number of cycles. `PASSWORD` reads zero |
 | S06 | SR-06 | Third failure enters `LOCKOUT`. A correct password is then rejected. A success before that clears the counter |
 | S07 | SR-07 | Each of the four unused encodings, forced onto the state register, reaches `LOCKOUT` on the next clock |
 | S08 | SR-08 | `CLEAR`, lockout and a rising `lc_debug_en_i` each clear `KEY_VALID`, the key and the LFSR |
 | S09 | SR-09 | Debug reads return zero with debug disabled. With it enabled, no address returns a key word or the LFSR |
 | S10 | SR-10 | Debug reads on every address leave `STATUS` and `KEY_LOCK` unchanged |
-| S11 | SR-11 | Every rejected write raises `pslverr_o` and leaves all registers unchanged |
+| S11 | SR-11 | Every rejected write raises `pslverr_o` and leaves `STATUS`, `DATA_IN`, `KEY_LOCK` and the key unchanged |
 | S12 | SR-12 | `DATA_OUT` reads zero while `BUSY` and after zeroise |
 
 ## Tools

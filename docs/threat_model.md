@@ -67,5 +67,6 @@ the software view.
 
 - The cryptographic strength of the password and cipher, as stated under Limitations in
   [spec.md](spec.md).
+- Reset clears the fail counter, so lockout limits password attempts per reset, not in total.
 - Privileged firmware can zeroise the key at any time with `CLEAR`. This denial of service is
   accepted.

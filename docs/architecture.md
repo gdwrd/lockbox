@@ -70,7 +70,7 @@ SR-04 (secure reset values) applies to every module.
 - All access decisions are made in `lbx_regs` in the access cycle, before any register changes.
   Every pulse to another module is gated by the same decision, so a rejected write reaches no
   module.
-- `lbx_debug` has inputs from `lbx_regs` and `lbx_cipher` only, and no output except `dbg_rdata_o`
+- `lbx_debug` has internal inputs from `lbx_regs` and `lbx_cipher` only, and no output except `dbg_rdata_o`
   and `dbg_ack_o`.
 - `lbx_top` contains no logic, so every cross-module flow is visible in its port connections.
 - One clock `clk_i` and one asynchronous active-low reset `rst_ni`; every flop has an explicit reset

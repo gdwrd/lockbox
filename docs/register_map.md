@@ -93,7 +93,7 @@ effect. When `CLEAR` and `START` are accepted together, zeroise takes priority a
 
 ## Error behaviour
 
-`pslverr_o` is high in the access cycle of every access in the table below and low otherwise. An
+`pslverr_o` takes the value in the table below in the access cycle and is low otherwise. An
 access that raises `pslverr_o` changes no state (SR-11) and reads return zero.
 
 | Access | `pslverr_o` |

@@ -23,7 +23,6 @@ module lbx_debug (
     endcase
   end
 
-  // SR-09: answers only while lc_debug_en_i is high
   // SR-10: read-only; dbg_rdata_o and dbg_ack_o are the only outputs
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
@@ -35,7 +34,8 @@ module lbx_debug (
     end
   end
 
-  assign dbg_rdata_o = rdata_q;
-  assign dbg_ack_o   = ack_q;
+  // SR-09: answers only while lc_debug_en_i is high, in the request and the answer cycle
+  assign dbg_rdata_o = lc_debug_en_i ? rdata_q : '0;
+  assign dbg_ack_o   = lc_debug_en_i && ack_q;
 
 endmodule

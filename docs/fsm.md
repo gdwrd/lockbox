@@ -6,12 +6,15 @@ The state and counter are visible in `STATUS` ([register_map.md](register_map.md
 
 ## States
 
-| State | Encoding | What it permits |
-|-------|----------|-----------------|
-| LOCKED | `3'b001` | `PASSWORD` writes, cipher use if a key is loaded. Reset state |
-| CHECK | `3'b010` | Nothing. Lasts exactly one cycle |
-| UNLOCKED | `3'b100` | Key writes, setting `KEY_LOCK` |
-| LOCKOUT | `3'b111` | Nothing. Left only by reset |
+| State | Encoding | Writes the state permits |
+|-------|----------|--------------------------|
+| LOCKED | `3'b001` | `PASSWORD`. Reset state |
+| CHECK | `3'b010` | None. Lasts exactly one cycle, in which the stored compare result is acted on |
+| UNLOCKED | `3'b100` | `KEY0` to `KEY3`, `CTRL.KEY_LOCK` |
+| LOCKOUT | `3'b111` | None. Left only by reset |
+
+`DATA_IN`, `CTRL.START` and `CTRL.CLEAR` do not depend on the state; their conditions are in
+[register_map.md](register_map.md).
 
 ## Transitions
 

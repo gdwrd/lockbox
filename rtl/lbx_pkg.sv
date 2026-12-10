@@ -32,7 +32,7 @@ package lbx_pkg;
 
   localparam logic [31:0] DESIGN_ID = 32'h4C42_0100;  // "LB", version 1.0
 
-  localparam int unsigned MAX_FAILS  = 3;             // failed attempts that force LOCKOUT
+  localparam int unsigned MAX_FAILS  = 3;             // failures that force LOCKOUT, at most 3
   localparam int unsigned LFSR_STEPS = 32;            // keystream steps per operation
   localparam logic [31:0] LFSR_TAPS  = 32'h8020_0003; // Galois taps: x^32 + x^22 + x^2 + x + 1
   localparam logic [31:0] LFSR_SEED  = 32'h5A5A_A5A5; // used when the key words XOR to zero

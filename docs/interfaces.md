@@ -31,7 +31,7 @@ sideband inputs. What the SoC must guarantee on each input is in
 - The access cycle is the cycle in which `psel_i & penable_i` is high. A setup cycle (`psel_i`
   high, `penable_i` low) has no effect.
 - `pready_o` is tied high, so every transfer completes in its first access cycle.
-- `prdata_o` and `pslverr_o` are combinational from the address, direction, privilege and current
+- `prdata_o` and `pslverr_o` are combinational from the address, direction, write data, privilege and current
   state. Both are zero outside the access cycle.
 - Register updates, and the pulses to the other modules, take effect on the clock edge that ends the
   access cycle. A rejected access changes nothing on that edge (SR-11).
@@ -45,10 +45,11 @@ privilege. Writes to `PASSWORD`, `KEY0` to `KEY3`, `CTRL.KEY_LOCK` and `CTRL.CLE
 
 ## Debug port protocol
 
-- Both outputs are registered. On each clock edge, `dbg_ack_o` takes `dbg_req_i & lc_debug_en_i`
-  and `dbg_rdata_o` takes the selected value when `dbg_req_i & lc_debug_en_i` is high, else zero.
-  The answer therefore appears one cycle after `dbg_req_i`.
-- While `lc_debug_en_i` is low, `dbg_ack_o` stays low and `dbg_rdata_o` is zero (SR-09).
+- The answer is registered. On each clock edge it captures `dbg_req_i & lc_debug_en_i` as the
+  acknowledge and the selected value as the data, or zero without an accepted request. The answer
+  therefore appears one cycle after `dbg_req_i`.
+- Both outputs are also gated with `lc_debug_en_i`: while it is low, `dbg_ack_o` and `dbg_rdata_o`
+  are zero, even in the cycle after an accepted request (SR-09).
 - The port has no write path into any other module (SR-10).
 - A rising edge of `lc_debug_en_i` zeroises the key and cipher state (SR-08).
 
